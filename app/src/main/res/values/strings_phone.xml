@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_service_desc">督客 Duko 手机操控辅助服务：用于在您授权后读取屏幕控件结构并执行跨应用自动点击、滑动与文本输入，支持随时一键急停，默认拦截金融支付与密码界面。</string>
+</resources>

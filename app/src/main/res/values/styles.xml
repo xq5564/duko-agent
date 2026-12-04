@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Duko.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#CF3E31</item>
+        <item name="android:colorAccent">#CF3E31</item>
+        <item name="android:windowBackground">#F7F2EC</item>
+        <item name="android:statusBarColor">#F7F2EC</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+    </style>
+
+    <style name="Theme.Duko.Dark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">#E25A4B</item>
+        <item name="android:colorAccent">#E25A4B</item>
+        <item name="android:windowBackground">#131211</item>
+        <item name="android:statusBarColor">#131211</item>
+        <item name="android:navigationBarColor">#1D1B19</item>
+    </style>
+
+    <style name="Theme.Duko.DayNight" parent="Theme.Duko.Light" />
+</resources>

@@ -1,0 +1,28 @@
+# Android & Gradle build outputs
+.gradle/
+build/
+app/build/
+local.properties
+mistake-tests/out/
+*.class
+*.dex
+
+# Signing keys & packaged binaries (published via GitHub Releases)
+*.jks
+*.keystore
+*.apk
+*.aab
+*.ap_
+
+# Keep Gradle Wrapper JAR tracked
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local non-open-source archive
+_local_archive/
+
+# IDE & OS files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+.vscode/

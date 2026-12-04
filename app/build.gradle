@@ -1,0 +1,78 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.duko.app'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        minSdk 26
+        targetSdk 36
+        versionCode 353
+        versionName '3.5.3'
+        def dukoServerUrl = System.getenv('DUKO_SERVER_URL') ?: (project.findProperty('DUKO_SERVER_URL') ?: 'http://10.0.2.2:8080')
+        buildConfigField 'String', 'DUKO_SERVER_URL', "\"${dukoServerUrl}\""
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+        resources {
+            excludes += ['META-INF/versions/9/OSGI-INF/MANIFEST.MF', 'META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+
+    flavorDimensions 'distribution'
+    productFlavors {
+        store {
+            dimension 'distribution'
+            applicationId 'com.duko.app'
+            resValue 'string', 'app_name', '督客 Duko'
+            buildConfigField 'String', 'DUKO_FLAVOR', '"store"'
+            buildConfigField 'boolean', 'ENABLE_UBUNTU_SANDBOX', 'false'
+            buildConfigField 'boolean', 'ENABLE_SELF_UPDATER', 'false'
+            ndk {
+                abiFilters 'arm64-v8a', 'armeabi-v7a'
+            }
+        }
+        direct {
+            dimension 'distribution'
+            applicationId 'com.duko.app.direct'
+            resValue 'string', 'app_name', '督客 Duko 极客版'
+            buildConfigField 'String', 'DUKO_FLAVOR', '"direct"'
+            buildConfigField 'boolean', 'ENABLE_UBUNTU_SANDBOX', 'true'
+            buildConfigField 'boolean', 'ENABLE_SELF_UPDATER', 'true'
+            ndk {
+                abiFilters 'arm64-v8a'
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.github.MuntashirAkon:libadb-android:3.1.1'
+    implementation 'org.conscrypt:conscrypt-android:2.5.3'
+    implementation 'org.bouncycastle:bcpkix-jdk15to18:1.81'
+}
