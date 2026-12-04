@@ -34,7 +34,6 @@ import java.util.Map;
  */
 public class SettingsTabView extends FrameLayout {
     public static final String PAGE_HOME = "home";
-    public static final String PAGE_ACCOUNT = "account";
     public static final String PAGE_MODEL = "model";
     public static final String PAGE_SANDBOX = "sandbox";
     public static final String PAGE_AGENT = "agent";
@@ -164,7 +163,6 @@ public class SettingsTabView extends FrameLayout {
             sv.addView(root);
 
             if (PAGE_HOME.equals(page)) buildHome(root);
-            else if (PAGE_ACCOUNT.equals(page)) buildAccountPage(root);
             else if (PAGE_MODEL.equals(page)) buildModelPage(root);
             else if (PAGE_SANDBOX.equals(page)) buildSandboxPage(root);
             else if (PAGE_AGENT.equals(page)) buildAgentPage(root);
@@ -224,12 +222,6 @@ public class SettingsTabView extends FrameLayout {
         if (geekMode) {
             root.addView(sectionTitle("基础设置"));
         }
-
-        root.addView(menuCard(
-            "账号管理",
-            api.getEmail() + " · 仅云端账号鉴权，其余全本地运行",
-            () -> renderPage(PAGE_ACCOUNT)
-        ));
 
         JSONArray saved = api.getSavedModels();
         String keyState = saved.length() == 0 ? "未配置模型" : (api.getAiModel() + " · 共 " + saved.length() + " 个本地模型");
@@ -402,41 +394,6 @@ public class SettingsTabView extends FrameLayout {
         UiKit.attachPressAnim(card, 0.975f);
         card.setOnClickListener(v -> onClick.run());
         return card;
-    }
-
-    private void buildAccountPage(LinearLayout root) {
-        addHeader(root, "账号管理", true);
-
-        LinearLayout card = new LinearLayout(activity);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(UiKit.roundBg(activity, UiKit.SURFACE, 18, UiKit.BORDER));
-        card.setPadding(UiKit.dp(activity, 18), UiKit.dp(activity, 18), UiKit.dp(activity, 18), UiKit.dp(activity, 18));
-
-        TextView info = new TextView(activity);
-        info.setText(
-            "绑定邮箱：" + api.getEmail() + "\n" +
-            "用户昵称：" + api.getDisplayName() + "\n" +
-            "数据架构：纯本地存储（聊天 / Todo / 记忆 / API Key 仅存本机）\n" +
-            "账号鉴权服务器：" + BuildConfig.DUKO_SERVER_URL
-        );
-        info.setTextSize(14);
-        info.setLineSpacing(UiKit.dp(activity, 6), 1f);
-        info.setTextColor(UiKit.TEXT);
-        card.addView(info);
-
-        Button logoutBtn = UiKit.secondaryButton(activity, "退出登录并切换账号");
-        logoutBtn.setTextColor(UiKit.ACCENT);
-        LinearLayout.LayoutParams lLp = new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, UiKit.dp(activity, 44));
-        lLp.topMargin = UiKit.dp(activity, 20);
-        logoutBtn.setOnClickListener(v -> {
-            api.logout();
-            Intent intent = new Intent(activity, AuthActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            activity.startActivity(intent);
-            activity.finish();
-        });
-        card.addView(logoutBtn, lLp);
-        root.addView(card);
     }
 
     /**

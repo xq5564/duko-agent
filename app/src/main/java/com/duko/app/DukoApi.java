@@ -20,32 +20,12 @@ public final class DukoApi {
         this.prefs = ctx.getApplicationContext().getSharedPreferences(PREF, Context.MODE_PRIVATE);
     }
 
-    public boolean isLoggedIn() {
-        return !getToken().isEmpty();
-    }
-
     public String getToken() {
         return prefs.getString("token", "");
     }
 
-    public String getEmail() {
-        return prefs.getString("email", "");
-    }
-
     public String getDisplayName() {
         return prefs.getString("display_name", "督客用户");
-    }
-
-    public void saveSession(String token, String email, String displayName) {
-        prefs.edit()
-            .putString("token", token)
-            .putString("email", email)
-            .putString("display_name", displayName)
-            .apply();
-    }
-
-    public void logout() {
-        prefs.edit().remove("token").remove("email").remove("display_name").apply();
     }
 
     public String getAiProvider() { return prefs.getString("ai_provider", "deepseek"); }
@@ -442,26 +422,6 @@ public final class DukoApi {
             throw new Exception(json.optString("error", "请求失败 (" + code + ")"));
         }
         return json;
-    }
-
-    public JSONObject sendEmailCode(String email) throws Exception {
-        JSONObject b = new JSONObject().put("email", email);
-        return request("POST", "/api/v1/auth/send-code", b);
-    }
-
-    public JSONObject verifyEmailLogin(String email, String code, String displayName) throws Exception {
-        JSONObject b = new JSONObject()
-            .put("email", email)
-            .put("code", code)
-            .put("display_name", displayName);
-        JSONObject res = request("POST", "/api/v1/auth/verify-login", b);
-        JSONObject user = res.optJSONObject("user_info");
-        saveSession(
-            res.optString("token", ""),
-            user != null ? user.optString("phone_email", email) : email,
-            user != null ? user.optString("display_name", displayName) : displayName
-        );
-        return res;
     }
 
     public JSONArray listChat() throws Exception {

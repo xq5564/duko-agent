@@ -1,4 +1,4 @@
-# 督客 Duko Agent for Android
+﻿# 督客 Duko Agent for Android
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-red.svg)](./LICENSE)
 [![Release](https://img.shields.io/badge/Release-v3.5.3-cf3e31)](https://github.com/xq5564/duko-agent/releases)
@@ -80,7 +80,7 @@
 # 2. 构建商店合规版 Release APK (app/build/outputs/apk/store/release/)
 ./gradlew assembleStoreRelease
 
-# 可选：自定义默认云端控制面地址（不传则默认使用本地调试地址，应用内亦可直接配置大模型 API Key 离线独立运行）
+# 可选：自定义默认云端控制面地址（无需注册或登录，应用内直接配置大模型 API Key 即可本地独立运行）
 ./gradlew assembleDirectRelease -PDUKO_SERVER_URL=https://your-server.example.com
 ```
 
@@ -91,3 +91,4 @@
 ## 开源协议
 
 本项目基于 [MIT License](./LICENSE) 开源。欢迎提交 Issue 与 Pull Request！
+

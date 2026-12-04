@@ -78,12 +78,6 @@ public class MainActivity extends Activity {
         DukoLogger.log("APP", "MainActivity onCreate (flavor=" + BuildConfig.DUKO_FLAVOR + ", ver=" + BuildConfig.VERSION_NAME + ")");
         api = new DukoApi(this);
 
-        if (!api.isLoggedIn()) {
-            startActivity(new Intent(this, AuthActivity.class));
-            finish();
-            return;
-        }
-
         store = new LocalStore(this);
         ubuntu = new UbuntuSandboxManager(this);
         agentEngine = new LocalAgentEngine(api, store, ubuntu);

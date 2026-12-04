@@ -22,7 +22,7 @@ import android.widget.TextView;
 
 /**
  * 督客 Duko 启动动画页（使用督可形象 · Duko Agent）：
- * 每次冷启动播放流畅的督可入场动效，随后按首次引导状态路由至登录 / 权限引导 / 主界面。
+ * 每次冷启动播放流畅的督可入场动效，随后按首次引导状态路由至隐私同意 / 权限引导 / 主界面。
  */
 public class SplashActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -169,19 +169,34 @@ public class SplashActivity extends Activity {
 
     private void proceedNext() {
         if (navigated || isFinishing()) return;
-        navigated = true;
         DukoApi api = new DukoApi(this);
-        Intent next;
-        if (!api.isLoggedIn()) {
-            next = new Intent(this, AuthActivity.class);
-        } else if (!api.isOnboardingDone()) {
-            next = new Intent(this, OnboardingActivity.class);
-        } else {
-            next = new Intent(this, MainActivity.class);
+        if (!api.isPrivacyAgreed()) {
+            showPrivacyDialog(api);
+            return;
         }
+        navigated = true;
+        Intent next = new Intent(this, api.isOnboardingDone() ? MainActivity.class : OnboardingActivity.class);
         startActivity(next);
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         finish();
+    }
+
+    private void showPrivacyDialog(DukoApi api) {
+        String content =
+            "欢迎使用督客 Duko（Duko Agent）！我们非常重视您的隐私与个人数据安全：\n\n" +
+            "1. 本地优先架构（Local-First）：您的聊天记录、待办日程、番茄钟、记忆沉淀与本地文件全部存储在您的手机本地。无需注册或登录账号。\n\n" +
+            "2. 权限最小化与透明用途：\n" +
+            "• 内部存储与图片权限：用于读写 DukoShare 共享目录及聊天拍照识图。\n" +
+            "• 日程、日历、闹钟与短信权限：仅在手机本地分析日程通知、取件码与提醒内容，为您提供准时日程提醒。\n" +
+            "• 悬浮窗、无障碍与屏幕内容权限（均为可选）：仅在您主动授权后用于悬浮球与跨应用辅助操作。\n\n" +
+            "您可随时在系统设置中管理或撤回任意权限。";
+        new android.app.AlertDialog.Builder(this)
+            .setTitle("督客 Duko 隐私政策与用户服务协议")
+            .setMessage(content)
+            .setCancelable(false)
+            .setPositiveButton("同意并继续", (dlg, w) -> { api.setPrivacyAgreed(true); proceedNext(); })
+            .setNegativeButton("暂不同意", (dlg, w) -> finish())
+            .show();
     }
 
     @Override
